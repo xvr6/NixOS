@@ -13,7 +13,8 @@
   home.packages = with pkgs; [
     nix-search-tv
     obs-studio
-
+    nodejs
+    vscode
     # Applications
     claude-code
     telegram-desktop
