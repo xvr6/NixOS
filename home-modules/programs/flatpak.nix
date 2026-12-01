@@ -1,5 +1,9 @@
 { pkgs, ... }:
 {
+  # Update on rebuild so GL.nvidia-* extensions track host driver bumps (else GL apps abort).
+  services.flatpak.update.onActivation = true;
+  services.flatpak.uninstallUnused = true;
+
   # Installed via nix-flatpak
   services.flatpak.packages = [
     "app.fluxer.Fluxer"
