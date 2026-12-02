@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./livesync.nix
@@ -7,6 +7,8 @@
 
   programs.obsidian = {
     enable = true;
-    vaults.vault.target = "Documents/Vault"; # read by the other files
+    # Match upstream's bundled Electron; on 45 it throws js errors at launch
+    package = pkgs.obsidian.override { electron = pkgs.electron_43; };
+    vaults.vault.target = "Documents/Vault"; # default vault
   };
 }
