@@ -8,7 +8,6 @@
         # pkgs.hplipWithPlugin
       ];
     };
-
     avahi = {
       enable = true;
       nssmdns4 = true;

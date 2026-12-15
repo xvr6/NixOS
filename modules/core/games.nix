@@ -16,7 +16,6 @@
     protonup-qt
     cabextract # needed for ^
 
-    love
     wineWow64Packages.full
     winetricks
 

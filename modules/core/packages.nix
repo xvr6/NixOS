@@ -1,19 +1,6 @@
 { inputs, pkgs, ... }:
 let
-  zenPkgs = inputs.zen-browser.packages."x86_64-linux";
-
-  # The zen flake still sets the old `ffmpegSupport`/`gssSupport` passthru names,
-  # but nixpkgs wrapFirefox now reads `withFFmpeg`/`withGSSAPI`/`withPipewire`.
-  # Without them ffmpeg never lands on LD_LIBRARY_PATH (no H.264/AAC playback).
-  zen-browser = zenPkgs.zen-browser.override {
-    zen-browser-unwrapped = zenPkgs.zen-browser-unwrapped.overrideAttrs (old: {
-      passthru = old.passthru // {
-        withFFmpeg = true;
-        withGSSAPI = true;
-        withPipewire = true;
-      };
-    });
-  };
+  zen-browser = inputs.zen-browser.packages."x86_64-linux".zen-browser;
 in
 {
   imports = [
@@ -54,6 +41,9 @@ in
     (mpv.override { scripts = [ mpvScripts.mpris ]; }) # video player, also needed for addons;
     # exposes MPRIS for e.g. the yt-music noctalia plugin
 
+    # -- Gimp
+    gimp
+
     ##Anything below must be vetted for usage.
 
     lshw
@@ -89,19 +79,10 @@ in
     libnotify # For Notifications
     lolcat # Add Colors To Your Terminal Command Output
     # lshw # Detailed Hardware Information
-    picard # For Changing Music Metadata & Getting Cover Art
-    # pkg-config # Wrapper Script For Allowing Packages To Get Info On Others
-    # rhythmbox # audio player
-    # socat # Needed For Screenshots
-    # usbutils # Good Tools For USB Devices
-    # uwsm # Universal Wayland Session Manager (optional must be enabled)
     v4l-utils # Used For Things Like OBS Virtual Camera
     wget # Tool For Fetching Files With Links
     ytmdl # Tool For Downloading Audio From YouTube
-
     gcc
-
-    btop
     # devenv
     # devbox
     # shellify
