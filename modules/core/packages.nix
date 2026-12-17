@@ -91,6 +91,7 @@ in
     go
     lua
 
+    python3
     # gotools
     # golangci-lint
   ];

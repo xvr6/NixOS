@@ -16,7 +16,6 @@ let
       MessageAccessoriesAPI.enabled = true;
       UserSettingsAPI.enabled = true;
       AlwaysTrust.enabled = true;
-      ClearURLs.enabled = true;
       CopyFileContents.enabled = true;
       CrashHandler.enabled = true;
       ExpressionManager.enabled = true;

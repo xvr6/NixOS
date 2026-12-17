@@ -8,8 +8,16 @@ let
     hash = "sha256-mzT/6CFUGZW7lxPuphWVfBZOx19z1BcvZAZM6K6Zn4c=";
   };
 
+  # Pull the 256px icon out of the exe so launchers have a real icon.
+  icon = pkgs.runCommand "source2viewer-icon.png" { nativeBuildInputs = [ pkgs.icoutils ]; } ''
+    wrestool -x -t 14 ${exe} > s2v.ico
+    icotool -x -w 256 s2v.ico -o $out
+  '';
+
   source2viewer = pkgs.writeShellScriptBin "source2viewer" ''
     export WINEPREFIX="''${XDG_DATA_HOME:-$HOME/.local/share}/source2viewer/prefix"
+    # Wine refuses to start if the prefix's parent dir is missing.
+    mkdir -p "$(dirname "$WINEPREFIX")"
     export WINEDEBUG=-all
     exec ${pkgs.wineWow64Packages.full}/bin/wine ${exe} "$@"
   '';
@@ -23,7 +31,7 @@ in
   xdg.desktopEntries.source2viewer = {
     name = "Source 2 Viewer";
     exec = "source2viewer %f";
-    icon = "applications-games";
+    icon = "${icon}";
     categories = [
       "Development"
       "Graphics"
