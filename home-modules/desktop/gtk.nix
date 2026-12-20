@@ -1,6 +1,6 @@
 { pkgs, ... }:
 
-# Nemo (GTK3) and other GTK apps now pick up Noctalia colors via the gtk3/gtk4 templates
+# GTK apps now pick up Noctalia colors via the gtk3/gtk4 templates
 {
   gtk = {
     enable = true;

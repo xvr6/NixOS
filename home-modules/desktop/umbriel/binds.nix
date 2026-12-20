@@ -24,7 +24,7 @@
 
         # Programs
         "Mod+Return" = "spawn kitty";
-        "Mod+E" = "spawn nemo";
+        "Mod+E" = "spawn luciole";
         "Mod+Shift+Escape" = "spawn kitty btop";
         "Mod+B" = "spawn zen";
         "Mod+O" = "spawn obsidian";

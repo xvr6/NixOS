@@ -10,9 +10,7 @@
     ./cli/eza
     ./cli/git.nix
     ./media/vesktop.nix
-    #NOTE: nemo to be removed once luciole configured to my liking
-    ./media/nemo.nix
-    ./media/luciole.nix
+    ./media/luciole
     ./media/obsidian
     ./media/pear-desktop.nix
     ./media/handbrake

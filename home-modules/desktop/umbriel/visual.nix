@@ -49,15 +49,6 @@
           opacity = 0.75;
         }
 
-        # Nemo Properties Window
-        {
-          match = {
-            app_id = "nemo";
-            title = "Properties$";
-          };
-          default_floating = true;
-        }
-
         # Image Viewer
         {
           match = {
