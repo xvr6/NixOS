@@ -137,6 +137,18 @@
           };
         };
       };
+
+      # Chromium's WebRTC AGC (Vesktop) keeps rewriting the mic's source volume; ignore its volume writes.
+      # This setting has been disabled within Vesktop itself, but since there is no declarative
+      # way to do so (to my knowledge) by default, this is left in just incase the setting gets changed
+      extraConfig.pipewire-pulse."92-block-vesktop-agc" = {
+        "pulse.rules" = [
+          {
+            matches = [ { "application.name" = "~[Vv]esktop.*"; } ];
+            actions.quirks = [ "block-source-volume" ];
+          }
+        ];
+      };
     };
   };
 }
